@@ -38,7 +38,7 @@
 
 ### Sekmeler, çoklu imleç ve fonksiyon listesi
 
-21 dil için sözdizimi renklendirme, kod haritası ve fonksiyon listesi. Her imlecin kendi seçimi vardır; yazma, silme, Shift + oklar ve yapıştırma hepsinde aynı anda çalışır.
+22 dil için sözdizimi renklendirme, kod haritası ve fonksiyon listesi. Her imlecin kendi seçimi vardır; yazma, silme, Shift + oklar ve yapıştırma hepsinde aynı anda çalışır.
 
 <p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ ana penceresi: üç imleç ve seçim içeren C++ dosyası, kod haritası ve fonksiyon listesi"></p>
 
@@ -66,7 +66,8 @@ Baytları fareyle ya da klavyeyle seçin. Denetçi her değeri kullandığı bay
 
 **Düzenleme**
 - Sürükleyerek sıralanabilen, sabitlenebilen ve salt okunur kilitlenebilen sekmeler
-- Dosya adı ve içeriğinden algılanan 21 dil için sözdizimi renklendirme
+- Dosya adı ve içeriğinden algılanan 22 dil için sözdizimi renklendirme
+- 3D yazıcı ve CNC tezgâhları için G-code; katmanlar, programlar ve takım değişimleri fonksiyon listesinde
 - Çoklu imleç (⌥ + tık, ⌥⇧↑ / ↓) ve dikdörtgen seçim (⌥ + sürükleme)
 - Sütun düzenleyici (⌥C): metin ya da onluk, onaltılık, sekizlik veya ikilik sayı dizisi ekleme
 - Satır araçları: sıralama, tekrar eden ve boş satırları silme, boşluk temizleme, birleştirme, TAB ↔ boşluk, satır taşıma ve çoğaltma

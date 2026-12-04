@@ -38,7 +38,7 @@
 
 ### Tabs, multiple cursors and function list
 
-Syntax highlighting for 21 languages, a minimap and a function list. Every cursor has its own selection, so typing, deleting, Shift + arrows and paste work on all of them at once.
+Syntax highlighting for 22 languages, a minimap and a function list. Every cursor has its own selection, so typing, deleting, Shift + arrows and paste work on all of them at once.
 
 <p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ main window: C++ file with three cursors and selections, minimap and function list"></p>
 
@@ -66,7 +66,8 @@ Very large files open in a safe, read-only preview. Load the whole file when you
 
 **Editing**
 - Tabs you can reorder by dragging, pin and lock as read-only
-- Syntax highlighting for 21 languages, detected from the file name and content
+- Syntax highlighting for 22 languages, detected from the file name and content
+- G-code for 3D printers and CNC machines, with layers, programs and tool changes in the function list
 - Multiple cursors (⌥ + click, ⌥⇧↑ / ↓) and rectangular selection (⌥ + drag)
 - Column editor (⌥C): insert text or number sequences in decimal, hex, octal or binary
 - Line tools: sort, remove duplicates or empty lines, trim, join, tabs ↔ spaces, move and duplicate lines
