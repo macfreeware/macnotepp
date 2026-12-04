@@ -977,6 +977,13 @@ public struct TextCaret: Equatable {
 
 // MARK: - Custom NSTextView with Multi-Cursor (Çoklu İmleç), Current-Line Highlight & Auto-Indent
 public final class MacNoteTextView: NSTextView {
+    // A code editor puts no text formatting on the Touch Bar. AppKit refreshes those items each
+    // time it lays out a piece of text and reads every colored run to do so; after a jump far into
+    // a long G-code file that kept the app busy for minutes. None of this runs any more.
+    public override func updateTextTouchBarItems() {}
+    public override func updateTouchBarItemIdentifiers() {}
+    public override func makeTouchBar() -> NSTouchBar? { nil }
+
     public weak var appState: AppState?
     public var currentTheme: EditorTheme = .nppClassicLight
     /// Two or more while in multi-cursor mode; otherwise empty and AppKit's own selection applies.
