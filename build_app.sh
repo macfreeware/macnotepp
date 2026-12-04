@@ -444,6 +444,28 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
                 </array>
             </dict>
         </dict>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.macnotepp.type.gcode</string>
+            <key>UTTypeDescription</key>
+            <string>G-code for 3D printers and CNC machines</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.plain-text</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>gcode</string>
+                    <string>gco</string>
+                    <string>ngc</string>
+                    <string>nc</string>
+                    <string>tap</string>
+                    <string>cnc</string>
+                </array>
+            </dict>
+        </dict>
     </array>
 </dict>
 </plist>

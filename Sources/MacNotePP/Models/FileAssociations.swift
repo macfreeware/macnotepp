@@ -64,7 +64,8 @@ public struct FileAssociationGroup: Identifiable {
             FileAssociation("Go", "Go", ["go"]),
             FileAssociation("Rust", "Rust", ["rs"]),
             FileAssociation("Lua", "Lua", ["lua"]),
-            FileAssociation("Assembly", "Assembly", ["asm", "s"])
+            FileAssociation("Assembly", "Assembly", ["asm", "s"]),
+            FileAssociation("G-code / CNC", "G-code / CNC", ["gcode", "gco", "ngc", "nc", "tap", "cnc"])
         ]),
         FileAssociationGroup(id: "scripts", turkishTitle: "Betik", englishTitle: "Scripts", associations: [
             FileAssociation("Shell", "Shell", ["sh", "bash", "zsh"]),
