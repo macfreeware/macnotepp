@@ -542,7 +542,7 @@ public struct SettingsSheetView: View {
 
             // Tab Selector Buttons
             HStack(spacing: 8) {
-                settingsTabButton(title: appState.loc("Araç Çubuğu (Toolbar)", "Toolbar"), icon: "slider.horizontal.3", tag: 0)
+                settingsTabButton(title: appState.loc("Araç Çubuğu", "Toolbar"), icon: "slider.horizontal.3", tag: 0)
                 settingsTabButton(title: appState.loc("Editör & Görünüm", "Editor & View"), icon: "doc.text.magnifyingglass", tag: 1)
                 settingsTabButton(title: appState.loc("Kısayollar & Kodlama", "Shortcuts & Encoding"), icon: "keyboard", tag: 2)
                 settingsTabButton(title: appState.loc("Dosya Türleri", "File Types"), icon: "doc.badge.gearshape", tag: 3)
@@ -596,8 +596,11 @@ public struct SettingsSheetView: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: icon)
+                // Same weight on every tab, on one line: choosing a tab must not change its size.
                 Text(title)
-                    .fontWeight(active ? .bold : .medium)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .font(.system(size: 12))
             .frame(maxWidth: .infinity)
@@ -931,6 +934,29 @@ public struct SettingsSheetView: View {
 
                 Toggle(appState.loc("MacNote++ Penceresini Her Zaman Üstte Tut (Always on Top)", "Always on Top"), isOn: $appState.isAlwaysOnTop)
                     .font(.system(size: 12, weight: .medium))
+
+                Divider()
+
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 10) {
+                        Text(appState.loc("Markdown Önizleme Açılış Düzeni", "Markdown Preview Opens In"))
+                            .font(.system(size: 12, weight: .semibold))
+                        Picker("", selection: $appState.markdownOpenLayout) {
+                            ForEach(MarkdownOpenLayout.allCases) { Text($0.title).tag($0) }
+                        }
+                        .labelsHidden()
+                        .pickerStyle(.segmented)
+                        .frame(width: 280)
+                    }
+                    Text(appState.loc("Önizleme her açıldığında bu düzenle başlar. \"Son Kullanılan\" en son seçtiğiniz düzeni hatırlar. Açıkken düzeni değiştirmek yalnızca o sekmeyi etkiler.",
+                                      "The preview starts in this layout each time it is turned on. \"Last Used\" remembers the layout you chose last. Changing the layout while it is open affects only that tab."))
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Toggle(appState.loc("Markdown Dosyalarını Açınca Önizlemeyi Göster", "Show the Preview When Opening Markdown Files"), isOn: $appState.autoOpenMarkdownPreview)
+                        .font(.system(size: 12, weight: .medium))
+                        .padding(.top, 4)
+                }
 
                 Divider()
 

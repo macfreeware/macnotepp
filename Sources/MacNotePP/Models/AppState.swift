@@ -379,16 +379,41 @@ public final class AppState: ObservableObject {
         get { activeDocument?.showsMarkdownPreview ?? false }
         set {
             guard let idx = activeTabIndex, tabs[idx].showsMarkdownPreview != newValue else { return }
+            if newValue { tabs[idx].markdownDisplayMode = markdownOpeningMode }
             tabs[idx].showsMarkdownPreview = newValue
             scheduleSaveSession()
         }
     }
 
-    /// The layout last chosen; tabs that never picked one use it.
-    @Published private var preferredMarkdownDisplayMode: MarkdownDisplayMode = .split
+    /// The layout the preview starts with each time it is turned on.
+    @Published public var markdownOpenLayout: MarkdownOpenLayout = MarkdownOpenLayout(
+        rawValue: UserDefaults.standard.string(forKey: "MacNotePP.markdownOpenLayout") ?? ""
+    ) ?? .preview {
+        didSet { UserDefaults.standard.set(markdownOpenLayout.rawValue, forKey: "MacNotePP.markdownOpenLayout") }
+    }
+
+    /// Markdown files opened from disk show the preview at once.
+    @Published public var autoOpenMarkdownPreview: Bool = UserDefaults.standard.bool(forKey: "MacNotePP.autoOpenMarkdownPreview") {
+        didSet { UserDefaults.standard.set(autoOpenMarkdownPreview, forKey: "MacNotePP.autoOpenMarkdownPreview") }
+    }
+
+    /// The layout last chosen, kept between launches; tabs that never picked one use it.
+    @Published private var preferredMarkdownDisplayMode: MarkdownDisplayMode = MarkdownDisplayMode(
+        rawValue: UserDefaults.standard.string(forKey: "MacNotePP.lastMarkdownDisplayMode") ?? ""
+    ) ?? .split {
+        didSet { UserDefaults.standard.set(preferredMarkdownDisplayMode.rawValue, forKey: "MacNotePP.lastMarkdownDisplayMode") }
+    }
+
+    private var markdownOpeningMode: MarkdownDisplayMode {
+        switch markdownOpenLayout {
+        case .preview: return .previewOnly
+        case .split: return .split
+        case .lastUsed: return preferredMarkdownDisplayMode
+        }
+    }
 
     public var markdownDisplayMode: MarkdownDisplayMode {
-        get { activeDocument?.markdownDisplayMode ?? preferredMarkdownDisplayMode }
+        get { activeDocument?.markdownDisplayMode ?? markdownOpeningMode }
         set {
             preferredMarkdownDisplayMode = newValue
             guard let idx = activeTabIndex else { return }
@@ -637,6 +662,9 @@ public final class AppState: ObservableObject {
 
     public init() {
         loadSessionOrDefault()
+        if tabs.count == 1, let only = tabs.first, Self.isBlankUntitled(only) {
+            startupPlaceholderTabId = only.id
+        }
     }
 
     public var activeTabIndex: Int? {
@@ -774,17 +802,41 @@ public final class AppState: ObservableObject {
         // Force Hex Mode
         if forceHex {
             openFileAsHex(url: url, fileSize: fileSize, modDate: modDate)
+            dropStartupPlaceholder(keeping: url)
             return
         }
 
         // Partial Safe Preview (e.g. 10 MB)
         if let limitMB = partialSizeMB {
             openFileAsPartialPreview(url: url, limitMB: limitMB, fileSize: fileSize, modDate: modDate)
+            dropStartupPlaceholder(keeping: url)
             return
         }
 
         // Full Open
         openFileFull(url: url, fileSize: fileSize, modDate: modDate)
+        dropStartupPlaceholder(keeping: url)
+    }
+
+    /// The empty "new 1" the app starts with when there is nothing else to show. Opening a file
+    /// replaces it, so a double-clicked file is the only tab. Once typed in, it stays.
+    private var startupPlaceholderTabId: UUID?
+
+    private static func isBlankUntitled(_ doc: EditorDocument) -> Bool {
+        doc.fileURL == nil && !doc.isModified && doc.content.isEmpty
+    }
+
+    private func dropStartupPlaceholder(keeping url: URL) {
+        guard let placeholder = startupPlaceholderTabId else { return }
+        guard let idx = tabs.firstIndex(where: { $0.id == placeholder }), Self.isBlankUntitled(tabs[idx]) else {
+            startupPlaceholderTabId = nil
+            return
+        }
+        guard tabs.contains(where: { $0.fileURL?.standardizedFileURL == url.standardizedFileURL }) else { return }
+        tabs.remove(at: idx)
+        startupPlaceholderTabId = nil
+        untitledCounter = 1
+        scheduleSaveSession()
     }
 
     /// Opens a file locked against editing; very large files go straight to the safe preview.
@@ -1005,7 +1057,7 @@ public final class AppState: ObservableObject {
                 return sample.contains(0x00)
             }()
 
-            let doc = EditorDocument(
+            var doc = EditorDocument(
                 title: url.lastPathComponent,
                 fileURL: url,
                 content: decoded.text,
@@ -1021,6 +1073,10 @@ public final class AppState: ObservableObject {
                 viewMode: isLikelyBinary ? .hex : .text,
                 lastSavedDate: modDate
             )
+            if autoOpenMarkdownPreview && lang == .markdown && !isLikelyBinary {
+                doc.showsMarkdownPreview = true
+                doc.markdownDisplayMode = markdownOpeningMode
+            }
             if let existingIdx = tabs.firstIndex(where: { $0.fileURL?.standardizedFileURL == url.standardizedFileURL }) {
                 tabs[existingIdx] = doc
             } else {

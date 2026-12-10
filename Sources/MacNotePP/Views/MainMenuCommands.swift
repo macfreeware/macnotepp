@@ -292,8 +292,8 @@ private struct ViewCommands: Commands {
             Menu(appState.loc("Markdown Düzeni", "Markdown Layout")) {
                 ForEach(MarkdownDisplayMode.allCases) { m in
                     Button(m.title(for: appState.language)) {
-                        appState.markdownDisplayMode = m
                         appState.showMarkdownPreview = true
+                        appState.markdownDisplayMode = m
                     }
                 }
             }

@@ -33,6 +33,21 @@ public enum MarkdownDisplayMode: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// Which layout the Markdown preview starts with when it is turned on.
+public enum MarkdownOpenLayout: String, CaseIterable, Identifiable {
+    case preview, lastUsed, split
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .preview: return UpdateChecker.loc("Önizleme", "Preview")
+        case .lastUsed: return UpdateChecker.loc("Son Kullanılan", "Last Used")
+        case .split: return UpdateChecker.loc("Bölünmüş", "Split")
+        }
+    }
+}
+
 public struct MarkdownHeaderBar: View {
     @ObservedObject var appState: AppState
     let document: EditorDocument
