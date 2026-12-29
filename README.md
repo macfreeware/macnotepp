@@ -40,7 +40,13 @@
 
 Syntax highlighting for 22 languages, a minimap and a function list. Every cursor has its own selection, so typing, deleting, Shift + arrows and paste work on all of them at once.
 
-<p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ main window: C++ file with three cursors and selections, minimap and function list"></p>
+<p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ main window: C++ file with four cursors and selections, workspace folder, minimap and function list"></p>
+
+### Markdown preview
+
+Headings, task lists, tables and code blocks are shown next to the source while you type. You can also show only the preview or only the source.
+
+<p align="center"><img src="docs/screenshots/markdown-preview.png" alt="Markdown source on the left and its live preview on the right, with a task list, a table and a code block"></p>
 
 ### Compare two tabs
 

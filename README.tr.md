@@ -40,7 +40,13 @@
 
 22 dil için sözdizimi renklendirme, kod haritası ve fonksiyon listesi. Her imlecin kendi seçimi vardır; yazma, silme, Shift + oklar ve yapıştırma hepsinde aynı anda çalışır.
 
-<p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ ana penceresi: üç imleç ve seçim içeren C++ dosyası, kod haritası ve fonksiyon listesi"></p>
+<p align="center"><img src="docs/screenshots/main-window.png" alt="MacNote++ ana penceresi: dört imleç ve seçim içeren C++ dosyası, çalışma klasörü, kod haritası ve fonksiyon listesi"></p>
+
+### Markdown önizleme
+
+Başlıklar, görev listeleri, tablolar ve kod blokları siz yazarken kaynağın yanında görünür. İsterseniz yalnızca önizlemeyi ya da yalnızca kaynağı da gösterebilirsiniz.
+
+<p align="center"><img src="docs/screenshots/markdown-preview.png" alt="Solda Markdown kaynağı, sağda görev listesi, tablo ve kod bloğu içeren canlı önizlemesi"></p>
 
 ### İki sekmeyi karşılaştırma
 
