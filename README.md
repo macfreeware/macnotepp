@@ -90,16 +90,16 @@ Very large files open in a safe, read-only preview. Load the whole file when you
 **Files**
 - Encodings: UTF-8, UTF-8 with BOM, UTF-16 LE / BE, Windows-1254, ISO-8859-9, Windows-1252, ASCII
 - Line endings: LF, CRLF and CR, kept when you save
-- Open tabs come back when you reopen the app
+- Open tabs come back when you reopen the app, including unsaved text (Settings ▸ Editor & View ▸ Also Restore Unsaved Tabs)
 - Make MacNote++ the default app for the file types you choose, from Settings; you can go back to the previous apps
 - Reloads files changed by other apps, and asks before overwriting them if you have unsaved changes
 - Warns before saving characters the file's encoding cannot hold
 - Print preview with PDF output
 
 **Tools and appearance**
-- Markdown live preview
+- Markdown live preview for each tab, on its own or next to the text; choose the layout it opens in, or show it as soon as a `.md` file is opened (Settings ▸ Editor & View)
 - JSON and SQL formatting, Base64 and URL encoding, MD5 and SHA-256
-- Four editor themes, English and Turkish interface, customizable toolbar
+- Four editor themes, English and Turkish interface, customizable toolbar with an icon size from 100% to 200%
 - Mac (⌘), Windows (Ctrl) or combined keyboard shortcuts
 - Self-update from GitLab with SHA-256, app id and signature checks
 
@@ -152,6 +152,10 @@ Yes. Files of 80 MB or more can open as a preview, and hex view reads even a 1 G
 ### Can I edit several lines at once?
 
 Yes. Add cursors with ⌥ + click or ⌥⇧↑ / ↓, or select a rectangle with ⌥ + drag, then type.
+
+### Do I lose unsaved text when I quit?
+
+No. By default MacNote++ quits without asking, and tabs with unsaved changes come back as they were at the next launch. If you turn off **Also Restore Unsaved Tabs** in Settings, it asks whether to save each unsaved tab instead.
 
 ### Which Macs does it run on?
 

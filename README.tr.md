@@ -90,16 +90,16 @@ Baytları fareyle ya da klavyeyle seçin. Denetçi her değeri kullandığı bay
 **Dosyalar**
 - Kodlamalar: UTF-8, BOM'lu UTF-8, UTF-16 LE / BE, Windows-1254, ISO-8859-9, Windows-1252, ASCII
 - LF, CRLF ve CR satır sonları; kaydederken korunur
-- Açık sekmeler uygulama yeniden açılınca geri gelir
+- Açık sekmeler, kaydedilmemiş metinlerle birlikte uygulama yeniden açılınca geri gelir (Ayarlar ▸ Editör & Görünüm ▸ Kaydedilmemiş Sekmeleri de Geri Yükle)
 - Ayarlar'dan, seçtiğiniz dosya türleri için MacNote++'ı varsayılan uygulama yapma; önceki uygulamalara dönülebilir
 - Başka uygulamaların değiştirdiği dosyalar yenilenir; kaydedilmemiş değişiklik varsa üzerine yazmadan önce sorulur
 - Dosyanın kodlamasında olmayan karakterler kaydedilmeden önce uyarır
 - PDF çıktılı baskı önizleme
 
 **Araçlar ve görünüm**
-- Markdown canlı önizleme
+- Her sekmede ayrı, tek başına ya da metnin yanında Markdown canlı önizleme; açılış düzeni seçilebilir, `.md` dosyası açılır açılmaz gösterilebilir (Ayarlar ▸ Editör & Görünüm)
 - JSON ve SQL biçimlendirme, Base64 ve URL kodlama, MD5 ve SHA-256
-- Dört editör teması, Türkçe ve İngilizce arayüz, özelleştirilebilir araç çubuğu
+- Dört editör teması, Türkçe ve İngilizce arayüz, simge boyutu %100 ile %200 arasında ayarlanan, özelleştirilebilir araç çubuğu
 - Mac (⌘), Windows (Ctrl) ya da birleşik klavye kısayolları
 - SHA-256, uygulama kimliği ve imza denetimiyle GitLab'dan kendini güncelleme
 
@@ -152,6 +152,10 @@ Evet. 80 MB ve üstü dosyalar önizlemeyle açılabilir; hex görünümü 1 GB'
 ### Birden fazla satırı aynı anda düzenleyebilir miyim?
 
 Evet. ⌥ + tık ya da ⌥⇧↑ / ↓ ile imleç ekleyin veya ⌥ + sürükleme ile dikdörtgen seçim yapıp yazın.
+
+### Kapatınca kaydedilmemiş metinler kaybolur mu?
+
+Hayır. MacNote++ varsayılan olarak sormadan kapanır ve kaydedilmemiş sekmeler sonraki açılışta olduğu gibi geri gelir. Ayarlar'dan **Kaydedilmemiş Sekmeleri de Geri Yükle** seçeneğini kapatırsanız kapanışta her kaydedilmemiş sekme için kaydetmek isteyip istemediğiniz sorulur.
 
 ### Hangi Mac'lerde çalışır?
 
